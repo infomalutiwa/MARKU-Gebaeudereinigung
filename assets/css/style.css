@@ -247,6 +247,7 @@ p { margin: 0 0 1em; }
 .form__note { font-size: .78rem; color: var(--muted); margin: 14px 0 0; text-align: center; }
 .form__error { color: #c0392b; font-size: .85rem; font-weight: 600; margin: 0 0 12px; display: none; }
 .form__success { color: #1d7a46; background: #e9f7ef; border: 1px solid #bfe5cf; border-radius: var(--radius); padding: 12px 14px; font-size: .9rem; font-weight: 600; margin: 0 0 12px; display: none; }
+.form__nojs:target { display: block; } /* Rückmeldung von kontakt.php ohne JavaScript */
 .form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form button[disabled] { opacity: .65; cursor: wait; }
 

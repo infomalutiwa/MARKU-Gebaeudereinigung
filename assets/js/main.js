@@ -42,28 +42,24 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
   }
 
-  // Kontaktformular: "Anfrage senden" -> kontakt.php (Server-Mail), "Per WhatsApp" -> wa.me
+  // Kontaktformular: "Anfrage senden" (auch Enter) -> kontakt.php (Server-Mail), "Per WhatsApp" -> wa.me
   var form = document.getElementById("contact-form");
   if (form) {
     var err = document.getElementById("form-error");
     var ok = document.getElementById("form-success");
-    var started = document.getElementById("f-started");
-    if (started) started.value = Date.now();
-    var via = "mail";
-    form.querySelectorAll("button[data-via]").forEach(function (b) {
-      b.addEventListener("click", function () { via = b.dataset.via; });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    var elapsed = document.getElementById("f-elapsed");
+    var t0 = Date.now(); // Ausfülldauer wird im Browser gemessen (keine Uhr-Abweichung zum Server)
+
+    // Prüft die Pflichtangaben und baut den Nachrichtentext; null bei Fehler
+    var baueText = function () {
       var f = form.elements;
       var name = f.name.value.trim(), msg = f.message.value.trim();
       ok.style.display = "none";
-      if (!name || !msg) { return showErr("Bitte geben Sie Ihren Namen und eine Nachricht ein."); }
-      if (!document.getElementById("f-consent").checked) { return showErr("Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu."); }
-
+      if (!name || !msg) { showErr("Bitte geben Sie Ihren Namen und eine Nachricht ein."); return null; }
+      if (!document.getElementById("f-consent").checked) { showErr("Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu."); return null; }
       var service = f.service.selectedIndex > 0 ? f.service.value : "";
       var opt = function (label, v) { v = v.trim(); return v ? label + ": " + v : null; };
-      var text = [
+      return [
         "Anfrage über die Website",
         "Name: " + name,
         opt("Telefon", f.phone.value),
@@ -73,12 +69,22 @@
         "",
         msg
       ].filter(function (l) { return l !== null; }).join("\n");
+    };
 
-      if (via === "whatsapp") {
-        err.style.display = "none";
-        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-        return;
-      }
+    form.querySelector('button[data-via="whatsapp"]').addEventListener("click", function () {
+      var text = baueText();
+      if (!text) return;
+      err.style.display = "none";
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = baueText();
+      if (!text) return;
+      var f = form.elements;
+      var name = f.name.value.trim();
+      var service = f.service.selectedIndex > 0 ? f.service.value : "";
 
       var mail = f.email.value.trim();
       if (!mail && !f.phone.value.trim()) { return showErr("Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an, damit wir Sie erreichen können."); }
@@ -97,15 +103,16 @@
         window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       };
 
+      if (elapsed) elapsed.value = Date.now() - t0;
       fetch(form.getAttribute("action"), { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
         .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
         .then(function (res) {
           if (res.data && res.data.ok) {
             form.reset();
-            if (started) started.value = Date.now();
+            t0 = Date.now();
             ok.textContent = res.data.message;
             ok.style.display = "block";
-          } else if (res.status === 422 && res.data && res.data.message) {
+          } else if ((res.status === 422 || res.status === 429) && res.data && res.data.message) {
             showErr(res.data.message);
           } else {
             fallback();

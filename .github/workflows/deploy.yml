@@ -1,4 +1,4 @@
-# Lädt die Website bei jedem Push auf "neue-webseite" oder "main" per FTPS zu ALL-INKL hoch.
+# Lädt die Website bei jedem Push auf "neue-webseite" (Live-Branch) per FTPS zu ALL-INKL hoch.
 # Zugangsdaten stehen als Repository-Secrets (Settings > Secrets and variables > Actions):
 #   FTP_SERVER   z. B. w022499d.kasserver.com  (siehe KAS > FTP > Info-Button)
 #   FTP_USERNAME f0192927
@@ -7,7 +7,7 @@ name: Deploy zu ALL-INKL
 
 on:
   push:
-    branches: [neue-webseite, main]
+    branches: [neue-webseite] # nur ein Branch darf live gehen
   workflow_dispatch:
 
 concurrency:

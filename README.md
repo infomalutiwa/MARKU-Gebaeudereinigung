@@ -1,6 +1,6 @@
 # MARKU Gebäudereinigung & Dienstleistungen – Website
 
-Statische Website (HTML/CSS/JS). Jeder Push auf `neue-webseite` oder `main` lädt die Seite
+Statische Website (HTML/CSS/JS). Jeder Push auf `neue-webseite` lädt die Seite
 per GitHub Actions (`.github/workflows/deploy.yml`) automatisch per FTPS zu ALL-INKL hoch.
 
 ## Einmalige Einrichtung

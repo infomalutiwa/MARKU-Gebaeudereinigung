@@ -2,3 +2,5 @@
 firebase-vorschau/public/
 .firebase/
 firebase-vorschau/.firebase/
+# Vom Kontaktformular auf dem Server angelegt
+_ratelimit/*.txt

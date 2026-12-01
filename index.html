@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261111">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201">
   <link rel="stylesheet" href="assets/css/clarity.css?v=20261111">
   <script type="application/ld+json">
   {
@@ -302,7 +302,7 @@
           <div class="field">
             <label for="f-service">Gewünschte Leistung</label>
             <select id="f-service" name="service">
-              <option>Bitte auswählen</option>
+              <option value="">Bitte auswählen</option>
               <option>Unterhaltsreinigung</option>
               <option>Grund- und Intensivreinigung</option>
               <option>Haushaltsreinigung</option>
@@ -318,11 +318,13 @@
           <div class="field"><label for="f-msg">Ihre Nachricht *</label><textarea id="f-msg" name="message" required placeholder="Was dürfen wir für Sie tun? Größe, Häufigkeit, Wunschtermin …"></textarea></div>
           <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="ja" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <div class="form__hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <input type="hidden" name="started" id="f-started">
+          <input type="hidden" name="elapsed" id="f-elapsed">
           <p class="form__error" id="form-error" role="alert"></p>
           <p class="form__success" id="form-success" role="status"></p>
+          <p class="form__success form__nojs" id="gesendet">Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns schnellstmöglich bei Ihnen.</p>
+          <p class="form__error form__nojs" id="fehler">Ihre Anfrage konnte nicht gesendet werden. Bitte rufen Sie uns an (+49 1525 5682011) oder schreiben Sie per WhatsApp oder E-Mail.</p>
           <div class="form__actions">
-            <button type="submit" class="btn btn--wa" data-via="whatsapp"><svg><use href="#i-wa"/></svg>Per WhatsApp</button>
+            <button type="button" class="btn btn--wa" data-via="whatsapp"><svg><use href="#i-wa"/></svg>Per WhatsApp</button>
             <button type="submit" class="btn btn--primary" data-via="mail"><svg><use href="#i-mail"/></svg><span>Anfrage senden</span></button>
           </div>
           <p class="form__note">Oder direkt anrufen: <a href="tel:+4915255682011">+49 1525 5682011</a> </p>
@@ -383,7 +385,7 @@
   <img alt="">
 </div>
 
-<script src="assets/js/main.js?v=20261111"></script>
+<script src="assets/js/main.js?v=20261201"></script>
 <script src="assets/js/clarity.js?v=20261111"></script>
 </body>
 </html>

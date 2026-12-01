@@ -25,4 +25,4 @@ AddType font/woff2 .woff2
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
